@@ -40,4 +40,4 @@ Untitled UI React Components, is a comprehensive design system component library
 ## General Guidelines
 
 1. Ensure to create/update the stories and unit tests when a component is created/update.
-2. Every time you need to create styles for components, ensure to follow the guidelines and best practices described in VANILLA_EXTRACT_THEME.md
+2. Every time you need to create styles for components, ensure to follow the guidelines and best practices described in `./VANILLA_EXTRACT_THEME.md`
