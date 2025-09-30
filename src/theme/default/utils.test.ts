@@ -25,6 +25,17 @@ describe('Vanilla Extract Theme Utils', () => {
       expect(vars.colors.primary[600]).toBe(themeContract.colors.primary[600]);
       expect(vars.colors.gray[500]).toBe(themeContract.colors.gray[500]);
       expect(vars.colors.success[600]).toBe(themeContract.colors.success[600]);
+      
+      // Check secondary colors access
+      expect(vars.colors.blue[500]).toBe(themeContract.colors.blue[500]);
+      expect(vars.colors.indigo[600]).toBe(themeContract.colors.indigo[600]);
+      expect(vars.colors.purple[400]).toBe(themeContract.colors.purple[400]);
+      expect(vars.colors.pink[300]).toBe(themeContract.colors.pink[300]);
+      expect(vars.colors.orange[500]).toBe(themeContract.colors.orange[500]);
+      
+      // Check 25 shade access
+      expect(vars.colors.primary[25]).toBe(themeContract.colors.primary[25]);
+      expect(vars.colors.blue[25]).toBe(themeContract.colors.blue[25]);
     });
 
     it('provides access to spacing variables', () => {
@@ -132,10 +143,22 @@ describe('Vanilla Extract Theme Utils', () => {
       expect(themeContract.colors).toHaveProperty('warning');
       expect(themeContract.colors).toHaveProperty('error');
       
-      // Check color scale structure
-      const colorScales = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
+      // Check secondary colors
+      expect(themeContract.colors).toHaveProperty('blueGray');
+      expect(themeContract.colors).toHaveProperty('blueLight');
+      expect(themeContract.colors).toHaveProperty('blue');
+      expect(themeContract.colors).toHaveProperty('indigo');
+      expect(themeContract.colors).toHaveProperty('purple');
+      expect(themeContract.colors).toHaveProperty('pink');
+      expect(themeContract.colors).toHaveProperty('rose');
+      expect(themeContract.colors).toHaveProperty('orange');
+      
+      // Check color scale structure (including 25 shade)
+      const colorScales = [25, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
       for (const scale of colorScales) {
         expect(themeContract.colors.primary).toHaveProperty(scale.toString());
+        expect(themeContract.colors.blue).toHaveProperty(scale.toString());
+        expect(themeContract.colors.indigo).toHaveProperty(scale.toString());
       }
     });
 

@@ -18,6 +18,7 @@ import { createThemeContract } from '@vanilla-extract/css';
  * following modern design system conventions.
  */
 const colorScaleContract = {
+  25: '',
   50: '',
   100: '',
   200: '',
@@ -94,10 +95,58 @@ export const themeContract = createThemeContract({
      */
     error: colorScaleContract,
     
-    // Extension point: Add new color scales here
-    // Example:
-    // info: colorScaleContract,
-    // brand: colorScaleContract,
+    /**
+     * Secondary color scales - Extended color palette
+     * Used for additional brand colors, accent colors, and diverse UI elements
+     */
+    
+    /**
+     * Blue Gray color scale - Sophisticated neutral-blue tones
+     * Used for professional interfaces and muted backgrounds
+     */
+    blueGray: colorScaleContract,
+    
+    /**
+     * Blue Light color scale - Bright, airy blue tones
+     * Used for information, sky-like elements, and modern interfaces
+     */
+    blueLight: colorScaleContract,
+    
+    /**
+     * Blue color scale - Standard blue tones
+     * Used for links, information states, and professional elements
+     */
+    blue: colorScaleContract,
+    
+    /**
+     * Indigo color scale - Deep purple-blue tones
+     * Used for premium features, depth, and sophisticated accents
+     */
+    indigo: colorScaleContract,
+    
+    /**
+     * Purple color scale - Rich purple tones
+     * Used for creativity, luxury, and distinctive branding
+     */
+    purple: colorScaleContract,
+    
+    /**
+     * Pink color scale - Vibrant pink tones
+     * Used for playful elements, highlights, and feminine touches
+     */
+    pink: colorScaleContract,
+    
+    /**
+     * Rose color scale - Warm pink-red tones
+     * Used for romantic themes, warmth, and gentle emphasis
+     */
+    rose: colorScaleContract,
+    
+    /**
+     * Orange color scale - Energetic orange tones
+     * Used for calls-to-action, energy, and warm accents
+     */
+    orange: colorScaleContract,
   },
   
   spacing: {

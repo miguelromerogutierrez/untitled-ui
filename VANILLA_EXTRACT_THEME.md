@@ -692,7 +692,7 @@ function App() {
 Both systems can share the same design tokens:
 
 ```ts
-// tokens/colors.css.ts
+// src/theme/default/tokens/colors.css.ts
 export const colors = {
   primary: {
     600: '#7F56D9',
