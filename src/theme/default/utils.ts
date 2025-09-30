@@ -294,6 +294,15 @@ export const vars = {
       mono: themeContract.typography.fontFamilies.mono,
     },
   },
+  shadows: {
+    xs: themeContract.shadows.xs,
+    sm: themeContract.shadows.sm,
+    md: themeContract.shadows.md,
+    lg: themeContract.shadows.lg,
+    xl: themeContract.shadows.xl,
+    '2xl': themeContract.shadows['2xl'],
+    '3xl': themeContract.shadows['3xl'],
+  },
 };
 
 /**

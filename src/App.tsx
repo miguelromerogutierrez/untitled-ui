@@ -1,4 +1,5 @@
 import { Button } from './components/Button'
+import { GroupButtons } from './components/GroupButtons'
 import { defaultTheme } from './theme/default/themes.css'
 
 export function App() {
@@ -26,6 +27,51 @@ export function App() {
             <Button size="sm">Small</Button>
             <Button size="md">Medium</Button>
             <Button size="lg">Large</Button>
+          </div>
+        </section>
+
+        <section style={{ marginTop: '3rem' }}>
+          <h2>Group Buttons</h2>
+          <p style={{ fontSize: '0.875rem', color: '#666', marginBottom: '1rem' }}>
+            Compound component for grouping buttons together
+          </p>
+          
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '1rem' }}>
+            <div>
+              <h3 style={{ fontSize: '1rem', marginBottom: '0.5rem' }}>Text Buttons</h3>
+              <GroupButtons>
+                <GroupButtons.Button>Option 1</GroupButtons.Button>
+                <GroupButtons.Button>Option 2</GroupButtons.Button>
+                <GroupButtons.Button>Option 3</GroupButtons.Button>
+              </GroupButtons>
+            </div>
+            
+            <div>
+              <h3 style={{ fontSize: '1rem', marginBottom: '0.5rem' }}>With Icons</h3>
+              <GroupButtons>
+                <GroupButtons.Button>
+                  <span>◐</span>
+                  Radio 1
+                </GroupButtons.Button>
+                <GroupButtons.Button>
+                  <span>◐</span>
+                  Radio 2
+                </GroupButtons.Button>
+                <GroupButtons.Button>
+                  <span>◐</span>
+                  Radio 3
+                </GroupButtons.Button>
+              </GroupButtons>
+            </div>
+            
+            <div>
+              <h3 style={{ fontSize: '1rem', marginBottom: '0.5rem' }}>Icon Only</h3>
+              <GroupButtons>
+                <GroupButtons.Button aria-label="Previous">←</GroupButtons.Button>
+                <GroupButtons.Button aria-label="Add">+</GroupButtons.Button>
+                <GroupButtons.Button aria-label="Next">→</GroupButtons.Button>
+              </GroupButtons>
+            </div>
           </div>
         </section>
 
