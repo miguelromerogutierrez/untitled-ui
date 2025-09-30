@@ -1,5 +1,5 @@
 import { style, styleVariants } from '@vanilla-extract/css';
-import { colors, spacing, fontSizes, fontWeights } from '@/tokens';
+import { colors, spacing, fontSizes, fontWeights } from '@/theme/tokens';
 
 export const base = style({
   display: 'inline-flex',

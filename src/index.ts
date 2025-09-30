@@ -1,2 +1,5 @@
 export * from './components';
-export * from './tokens';
+export * from './theme/tokens';
+
+// Vanilla Extract theme system
+export * as VanillaExtract from './theme/default';

@@ -19,7 +19,7 @@
     "paths": {
       "@/*": ["./src/*"],
       "@/components/*": ["./src/components/*"],
-      "@/tokens/*": ["./src/tokens/*"],
+      "@/tokens/*": ["src/theme/tokens/*"],
       "@/utils/*": ["./src/utils/*"],
       "@/hooks/*": ["./src/hooks/*"]
     }
