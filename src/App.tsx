@@ -1,4 +1,4 @@
-import { Button, VanillaButton } from './components/Button'
+import { Button } from './components/Button'
 import { defaultTheme } from './theme/default/themes.css'
 
 export function App() {
@@ -7,21 +7,6 @@ export function App() {
       <div style={{ padding: '2rem', fontFamily: 'system-ui, sans-serif' }}>
         <h1>Untitled UI React Components</h1>
         <p>Development environment for the design system</p>
-        
-        <section>
-          <h2>Standard Buttons (No Theme Context)</h2>
-          <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem' }}>
-            <Button variant="primary">Primary</Button>
-            <Button variant="secondary">Secondary</Button>
-            <Button variant="outline">Outline</Button>
-          </div>
-          
-          <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem' }}>
-            <Button size="sm">Small</Button>
-            <Button size="md">Medium</Button>
-            <Button size="lg">Large</Button>
-          </div>
-        </section>
 
         <section style={{ marginTop: '3rem' }}>
           <h2>Vanilla Extract Buttons (Build-time Theme)</h2>
@@ -29,18 +14,18 @@ export function App() {
             Styled with @vanilla-extract/css createTheme and theme contracts
           </p>
           <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem', flexWrap: 'wrap' }}>
-            <VanillaButton variant="primary">Primary</VanillaButton>
-            <VanillaButton variant="secondary">Secondary</VanillaButton>
-            <VanillaButton variant="outline">Outline</VanillaButton>
-            <VanillaButton variant="success">Success</VanillaButton>
-            <VanillaButton variant="warning">Warning</VanillaButton>
-            <VanillaButton variant="error">Error</VanillaButton>
+            <Button variant="primary">Primary</Button>
+            <Button variant="secondary">Secondary</Button>
+            <Button variant="outline">Outline</Button>
+            <Button variant="success">Success</Button>
+            <Button variant="warning">Warning</Button>
+            <Button variant="error">Error</Button>
           </div>
           
           <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem' }}>
-            <VanillaButton size="sm">Small</VanillaButton>
-            <VanillaButton size="md">Medium</VanillaButton>
-            <VanillaButton size="lg">Large</VanillaButton>
+            <Button size="sm">Small</Button>
+            <Button size="md">Medium</Button>
+            <Button size="lg">Large</Button>
           </div>
         </section>
 

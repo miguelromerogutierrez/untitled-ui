@@ -239,19 +239,18 @@ export const themeContract = createThemeContract({
       sans: '',  // Inter, system-ui, sans-serif
       mono: '',  // Fira Code, Monaco, Consolas, monospace  
     },
-    
-    // Extension point: Add new typography properties here
-    // Example:
-    // letterSpacing: {
-    //   tight: '',
-    //   normal: '',
-    //   wide: '',
-    // },
-  },
   
-  // Extension point: Add new theme sections here
+  },
+    
+  // Extension point: Add new typography properties here
   // Example:
+  // letterSpacing: {
+  //   tight: '',
+  //   normal: '',
+  //   wide: '',
+  // },
   // shadows: {
+  //   xs: '',
   //   sm: '',
   //   md: '',
   //   lg: '',

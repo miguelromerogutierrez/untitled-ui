@@ -1,12 +1,25 @@
-import { style, styleVariants } from '@vanilla-extract/css';
-import { colors, spacing, fontSizes, fontWeights } from '@/theme/tokens';
+/**
+ * Vanilla Extract Theme Example - Button Styles
+ * 
+ * This file demonstrates how to use the Vanilla Extract theme system
+ * to create component styles with theme variables.
+ */
 
+import { style, styleVariants } from '@vanilla-extract/css';
+import { vars } from '@/theme/default/utils';
+
+/**
+ * Base button styles using theme variables
+ * 
+ * This demonstrates how to access theme variables in *.css.ts files
+ * using the vars object or getThemeVar function.
+ */
 export const base = style({
   display: 'inline-flex',
   alignItems: 'center',
   justifyContent: 'center',
-  fontFamily: 'inherit',
-  fontWeight: fontWeights.medium,
+  fontFamily: vars.typography.fontFamilies.sans,
+  fontWeight: vars.typography.fontWeights.medium,
   textDecoration: 'none',
   cursor: 'pointer',
   border: 'none',
@@ -16,7 +29,7 @@ export const base = style({
   
   ':focus-visible': {
     outline: '2px solid',
-    outlineColor: colors.primary[500],
+    outlineColor: vars.colors.primary[500],
     outlineOffset: '2px',
   },
   
@@ -26,57 +39,160 @@ export const base = style({
   },
 });
 
+/**
+ * Button variant styles using theme variables
+ * 
+ * This demonstrates how to create style variants that use theme colors
+ * for consistent design across different button types.
+ */
 export const variants = styleVariants({
   primary: {
-    backgroundColor: colors.primary[600],
-    color: 'white',
+    backgroundColor: vars.colors.primary[600],
+    color: vars.colors.gray[50],
     
     ':hover': {
-      backgroundColor: colors.primary[700],
+      backgroundColor: vars.colors.primary[700],
     },
     
     ':active': {
-      backgroundColor: colors.primary[800],
+      backgroundColor: vars.colors.primary[800],
     },
   },
   secondary: {
-    backgroundColor: colors.gray[100],
-    color: colors.gray[900],
+    backgroundColor: vars.colors.gray[100],
+    color: vars.colors.gray[900],
     
     ':hover': {
-      backgroundColor: colors.gray[200],
+      backgroundColor: vars.colors.gray[200],
     },
     
     ':active': {
-      backgroundColor: colors.gray[300],
+      backgroundColor: vars.colors.gray[300],
     },
   },
   outline: {
     backgroundColor: 'transparent',
-    color: colors.primary[600],
-    border: `1px solid ${colors.primary[600]}`,
+    color: vars.colors.primary[600],
+    border: `1px solid ${vars.colors.primary[600]}`,
     
     ':hover': {
-      backgroundColor: colors.primary[50],
+      backgroundColor: vars.colors.primary[50],
     },
     
     ':active': {
-      backgroundColor: colors.primary[100],
+      backgroundColor: vars.colors.primary[100],
+    },
+  },
+  success: {
+    backgroundColor: vars.colors.success[600],
+    color: vars.colors.gray[50],
+    
+    ':hover': {
+      backgroundColor: vars.colors.success[700],
+    },
+    
+    ':active': {
+      backgroundColor: vars.colors.success[800],
+    },
+  },
+  warning: {
+    backgroundColor: vars.colors.warning[600],
+    color: vars.colors.gray[50],
+    
+    ':hover': {
+      backgroundColor: vars.colors.warning[700],
+    },
+    
+    ':active': {
+      backgroundColor: vars.colors.warning[800],
+    },
+  },
+  error: {
+    backgroundColor: vars.colors.error[600],
+    color: vars.colors.gray[50],
+    
+    ':hover': {
+      backgroundColor: vars.colors.error[700],
+    },
+    
+    ':active': {
+      backgroundColor: vars.colors.error[800],
     },
   },
 });
 
+/**
+ * Button size styles using theme spacing
+ * 
+ * This demonstrates how to use theme spacing variables for consistent
+ * sizing across components.
+ */
 export const sizes = styleVariants({
   sm: {
-    padding: `${spacing[2]} ${spacing[3]}`,
-    fontSize: fontSizes.sm,
+    padding: `${vars.spacing[2]} ${vars.spacing[3]}`,
+    fontSize: vars.typography.fontSizes.sm,
   },
   md: {
-    padding: `${spacing[3]} ${spacing[4]}`,
-    fontSize: fontSizes.base,
+    padding: `${vars.spacing[3]} ${vars.spacing[4]}`,
+    fontSize: vars.typography.fontSizes.base,
   },
   lg: {
-    padding: `${spacing[4]} ${spacing[6]}`,
-    fontSize: fontSizes.lg,
+    padding: `${vars.spacing[4]} ${vars.spacing[6]}`,
+    fontSize: vars.typography.fontSizes.lg,
+  },
+});
+
+/**
+ * Advanced example: Responsive button styles
+ * 
+ * This demonstrates how to create responsive styles using theme variables
+ * and media queries.
+ */
+export const responsiveButton = style({
+  padding: `${vars.spacing[2]} ${vars.spacing[3]}`,
+  fontSize: vars.typography.fontSizes.sm,
+  
+  '@media': {
+    '(min-width: 768px)': {
+      padding: `${vars.spacing[3]} ${vars.spacing[4]}`,
+      fontSize: vars.typography.fontSizes.base,
+    },
+    '(min-width: 1024px)': {
+      padding: `${vars.spacing[4]} ${vars.spacing[6]}`,
+      fontSize: vars.typography.fontSizes.lg,
+    },
+  },
+});
+
+/**
+ * Theme-aware component states
+ * 
+ * This demonstrates how to create component states that adapt to theme changes.
+ * When a different theme is applied, these styles automatically update.
+ */
+export const statefulButton = style({
+  backgroundColor: vars.colors.primary[600],
+  color: vars.colors.gray[50],
+  border: `1px solid ${vars.colors.primary[600]}`,
+  
+  // Loading state
+  selectors: {
+    '&[data-loading="true"]': {
+      backgroundColor: vars.colors.gray[400],
+      borderColor: vars.colors.gray[400],
+      cursor: 'not-allowed',
+    },
+    
+    // Success state
+    '&[data-success="true"]': {
+      backgroundColor: vars.colors.success[600],
+      borderColor: vars.colors.success[600],
+    },
+    
+    // Error state  
+    '&[data-error="true"]': {
+      backgroundColor: vars.colors.error[600],
+      borderColor: vars.colors.error[600],
+    },
   },
 });
