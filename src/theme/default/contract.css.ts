@@ -242,19 +242,22 @@ export const themeContract = createThemeContract({
   
   },
     
+  shadows: {
+    xs: '',
+    sm: '',
+    md: '',
+    lg: '',
+    xl: '',
+    '2xl': '',
+    '3xl': '',
+  },
+  
   // Extension point: Add new typography properties here
   // Example:
   // letterSpacing: {
   //   tight: '',
   //   normal: '',
   //   wide: '',
-  // },
-  // shadows: {
-  //   xs: '',
-  //   sm: '',
-  //   md: '',
-  //   lg: '',
-  //   xl: '',
   // },
   // borderRadius: {
   //   none: '',

@@ -265,6 +265,15 @@ export const defaultTheme = createTheme(themeContract, {
       mono: fontFamilies.mono.join(', '),
     },
   },
+  shadows: {
+    xs: '0px 1px 2px rgba(10, 13, 18, 0.05)',
+    sm: '0px 1px 3px rgba(10, 13, 18, 0.1), 0px 1px 2px rgba(10, 13, 18, 0.06)',
+    md: '0px 4px 6px rgba(10, 13, 18, 0.1), 0px 2px 4px rgba(10, 13, 18, 0.06)',
+    lg: '0px 10px 15px rgba(10, 13, 18, 0.1), 0px 4px 6px rgba(10, 13, 18, 0.05)',
+    xl: '0px 20px 25px rgba(10, 13, 18, 0.1), 0px 8px 10px rgba(10, 13, 18, 0.04)',
+    '2xl': '0px 25px 50px rgba(10, 13, 18, 0.25)',
+    '3xl': '0px 35px 60px rgba(10, 13, 18, 0.3)',
+  }
 });
 
 /**
