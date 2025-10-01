@@ -250,6 +250,7 @@ export const themeContract = createThemeContract({
     xl: '',
     '2xl': '',
     '3xl': '',
+    error: '',
   },
   
   // Extension point: Add new typography properties here

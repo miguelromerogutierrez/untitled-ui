@@ -273,6 +273,7 @@ export const defaultTheme = createTheme(themeContract, {
     xl: '0px 20px 25px rgba(10, 13, 18, 0.1), 0px 8px 10px rgba(10, 13, 18, 0.04)',
     '2xl': '0px 25px 50px rgba(10, 13, 18, 0.25)',
     '3xl': '0px 35px 60px rgba(10, 13, 18, 0.3)',
+    error: '0 0 0 2px rgba(253, 162, 155, 0.2)',
   }
 });
 

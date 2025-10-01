@@ -302,6 +302,7 @@ export const vars = {
     xl: themeContract.shadows.xl,
     '2xl': themeContract.shadows['2xl'],
     '3xl': themeContract.shadows['3xl'],
+    error: themeContract.shadows.error,
   },
 };
 

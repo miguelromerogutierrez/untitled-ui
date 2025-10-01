@@ -9,7 +9,7 @@ const meta: Meta<typeof GroupButtons> = {
     layout: 'centered',
   },
   tags: ['autodocs'],
-    decorators: [
+  decorators: [
     (Story) => (
       <div className={defaultTheme}>
         <Story />
