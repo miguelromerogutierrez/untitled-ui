@@ -8,14 +8,11 @@ export const base = style({
   borderRadius: '9999px',
   fontFamily: vars.typography.fontFamilies.sans,
   fontWeight: vars.typography.fontWeights.medium,
-  fontSize: vars.typography.fontSizes.sm,
-  lineHeight: vars.typography.lineHeights.tight,
   cursor: 'default',
   outline: 'none',
   border: 'none',
   textDecoration: 'none',
   gap: vars.spacing[1],
-  padding: `${vars.spacing[1]} ${vars.spacing[3]}`,
   
   ':focus-visible': {
     outline: '2px solid',
@@ -41,6 +38,24 @@ export const icon = style({
   width: '16px',
   height: '16px',
   flexShrink: 0,
+});
+
+export const sizeVariants = styleVariants({
+  sm: {
+    padding: `2px ${vars.spacing[2]}`,
+    fontSize: vars.typography.fontSizes.xs,
+    lineHeight: vars.typography.lineHeights.tight,
+  },
+  md: {
+    padding: `2px ${vars.spacing[3]}`,
+    fontSize: vars.typography.fontSizes.sm,
+    lineHeight: vars.typography.lineHeights.tight,
+  },
+  lg: {
+    padding: `${vars.spacing[1]} ${vars.spacing[4]}`,
+    fontSize: vars.typography.fontSizes.base,
+    lineHeight: vars.typography.lineHeights.normal,
+  },
 });
 
 export const colorVariants = styleVariants({

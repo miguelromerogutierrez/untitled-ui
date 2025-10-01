@@ -1,1 +1,1 @@
-export { BadgeRoot as Badge, type BadgeProps, type BadgeColor } from './Badge';
+export { Badge, type BadgeProps, type BadgeColor, type BadgeSize } from './Badge';

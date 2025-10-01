@@ -35,7 +35,7 @@ const meta: Meta<typeof Badge> = {
     layout: 'centered',
     docs: {
       description: {
-        component: 'A flexible badge component that supports text, icons, and click actions with all theme colors.',
+        component: 'A flexible badge component that supports text, icons, and click actions with all theme colors and three sizes (sm, md, lg).',
       },
     },
   },
@@ -49,6 +49,10 @@ const meta: Meta<typeof Badge> = {
         'pink', 'rose', 'orange'
       ],
     },
+    size: {
+      control: 'select',
+      options: ['sm', 'md', 'lg'],
+    },
     onClick: { action: 'clicked' },
   },
 };
@@ -61,6 +65,25 @@ export const Default: Story = {
     children: 'Badge',
     color: 'gray',
   },
+};
+
+export const Sizes: Story = {
+  render: () => (
+    <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+        <label>Small</label>
+        <Badge size="sm" color="primary">Small</Badge>
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+        <label>Medium</label>
+        <Badge size="md" color="primary">Medium</Badge>
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+        <label>Large</label>
+        <Badge size="lg" color="primary">Large</Badge>
+      </div>
+    </div>
+  ),
 };
 
 export const Colors: Story = {

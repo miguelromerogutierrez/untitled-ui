@@ -78,6 +78,45 @@ describe('Badge', () => {
     });
   });
 
+  describe('Sizes', () => {
+    it('applies default medium size', () => {
+      renderWithTheme(<Badge>Default</Badge>);
+      const badge = screen.getByText('Default');
+      expect(badge.className).toContain('sizeVariants_md');
+    });
+
+    it('applies small size variant', () => {
+      renderWithTheme(<Badge size="sm">Small</Badge>);
+      const badge = screen.getByText('Small');
+      expect(badge.className).toContain('sizeVariants_sm');
+    });
+
+    it('applies medium size variant', () => {
+      renderWithTheme(<Badge size="md">Medium</Badge>);
+      const badge = screen.getByText('Medium');
+      expect(badge.className).toContain('sizeVariants_md');
+    });
+
+    it('applies large size variant', () => {
+      renderWithTheme(<Badge size="lg">Large</Badge>);
+      const badge = screen.getByText('Large');
+      expect(badge.className).toContain('sizeVariants_lg');
+    });
+
+    it('applies all size variants correctly', () => {
+      const sizes = ['sm', 'md', 'lg'] as const;
+
+      sizes.forEach(size => {
+        const { unmount } = renderWithTheme(
+          <Badge size={size}>{size} Badge</Badge>
+        );
+        const badge = screen.getByText(`${size} Badge`);
+        expect(badge.className).toContain(`sizeVariants_${size}`);
+        unmount();
+      });
+    });
+  });
+
   describe('Icon functionality', () => {
 
     it('renders icon only when no text provided', () => {
@@ -260,6 +299,35 @@ describe('Badge', () => {
       
       fireEvent.click(badge);
       expect(onClick).toHaveBeenCalledTimes(1);
+    });
+
+    it('renders badge with size and color combinations', () => {
+      renderWithTheme(
+        <Badge size="lg" color="success">Large Success</Badge>
+      );
+      
+      const badge = screen.getByText('Large Success');
+      expect(badge.className).toContain('sizeVariants_lg');
+      expect(badge.className).toContain('colorVariants_success');
+    });
+
+    it('renders clickable badge with size, color, and icon', () => {
+      const onClick = vi.fn();
+      renderWithTheme(
+        <Badge 
+          size="sm"
+          color="error" 
+          onClick={onClick}
+        >
+          <Badge.Icon data-testid="test-icon">{<TestIcon />}</Badge.Icon>
+          Remove
+        </Badge>
+      );
+      
+      const badge = screen.getByRole('button');
+      expect(badge.className).toContain('sizeVariants_sm');
+      expect(badge.className).toContain('colorVariants_error');
+      expect(badge.className).toContain('clickable');
     });
   });
 });

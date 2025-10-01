@@ -1,11 +1,14 @@
 import React from 'react';
-import { base, clickable, icon, colorVariants } from './Badge.css';
+import { base, clickable, icon, colorVariants, sizeVariants } from './Badge.css';
 
 export type BadgeColor = keyof typeof colorVariants;
+export type BadgeSize = keyof typeof sizeVariants;
 
 export interface BadgeProps {
   /** The color variant of the badge */
   color?: BadgeColor;
+  /** The size variant of the badge */
+  size?: BadgeSize;
   /** Text content of the badge */
   children?: React.ReactNode;
   /** Click handler - makes badge clickable */
@@ -22,12 +25,17 @@ export interface BadgeProps {
  * Badge Component
  * 
  * A flexible badge component that can display text, icons, or both.
- * Supports all theme colors and optional click actions.
+ * Supports all theme colors, sizes, and optional click actions.
  * 
  * @example
  * ```tsx
  * // Text only
  * <Badge color="primary">Badge</Badge>
+ * 
+ * // Different sizes
+ * <Badge size="sm" color="primary">Small</Badge>
+ * <Badge size="md" color="primary">Medium</Badge>
+ * <Badge size="lg" color="primary">Large</Badge>
  * 
  * // With icon
  * <Badge color="success"><Badge.Icon><CheckIcon /></Badge.Icon>Success</Badge>
@@ -41,7 +49,8 @@ export interface BadgeProps {
  */
 const BadgeRoot = React.forwardRef<HTMLElement, BadgeProps>(
   ({ 
-    color = 'gray', 
+    color = 'gray',
+    size = 'md',
     children, 
     onClick,
     className,
@@ -57,6 +66,7 @@ const BadgeRoot = React.forwardRef<HTMLElement, BadgeProps>(
     // Build class names
     const classNames = [
       base,
+      sizeVariants[size],
       colorVariants[color],
       isClickable && clickable,
       className,
