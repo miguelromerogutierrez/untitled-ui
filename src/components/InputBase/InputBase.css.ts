@@ -13,6 +13,7 @@ export const base = style({
   padding: `${vars.spacing[2]} ${vars.spacing[3]}`,
   transition: 'border-color 0.1s ease-in-out, box-shadow 0.1s ease-in-out',
   outline: 'none',
+  boxShadow: vars.shadows.xs,
   
   selectors: {
     '&::placeholder': {
@@ -21,7 +22,7 @@ export const base = style({
     
     '&:focus': {
       borderColor: vars.colors.primary[600],
-      boxShadow: `0 0 0 2px rgba(127, 86, 217, 0.2)`,
+      boxShadow: vars.shadows.focus,
     },
     
     '&:disabled': {
@@ -56,6 +57,7 @@ export const variants = styleVariants({
         border: 'none',
         backgroundColor: 'transparent',
         borderRadius: 0,
+        boxShadow: 'none',
       },
       '&&:focus': {
         border: 'none',

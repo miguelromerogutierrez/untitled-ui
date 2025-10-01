@@ -274,6 +274,7 @@ export const defaultTheme = createTheme(themeContract, {
     '2xl': '0px 25px 50px rgba(10, 13, 18, 0.25)',
     '3xl': '0px 35px 60px rgba(10, 13, 18, 0.3)',
     error: '0 0 0 2px rgba(253, 162, 155, 0.2)',
+    focus: '0 0 0 2px rgba(127, 86, 217, 0.2)',
   }
 });
 

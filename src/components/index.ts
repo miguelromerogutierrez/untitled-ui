@@ -9,3 +9,6 @@ export type { GroupButtonsProps, ButtonProps as GroupButtonProps } from './Group
 
 export { InputBase } from './InputBase';
 export type { InputBaseProps } from './InputBase';
+
+export { Input } from './Input';
+export type { InputProps } from './Input';
