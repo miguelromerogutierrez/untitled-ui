@@ -5,7 +5,9 @@ export { Button } from './Button';
 export type { ButtonProps } from './Button';
 
 export { Field } from './Field';
-export type { FieldProps, FieldLabelProps, FieldMessageProps, FieldState } from './Field';
+export type { FieldProps, FieldLabelProps, FieldMessageProps, FieldState, FieldContextValue } from './Field';
+
+export { useFieldContext, FieldContext} from './Field/FieldContext';
 
 export { GroupButtons } from './GroupButtons';
 export type { GroupButtonsProps, ButtonProps as GroupButtonProps } from './GroupButtons';

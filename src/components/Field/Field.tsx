@@ -1,11 +1,6 @@
-import React, { createContext, useContext } from 'react';
+import React from 'react';
 import { fieldContainer, label, messageDefault, messageError } from './Field.css';
-
-export type FieldState = 'default' | 'error';
-
-export interface FieldContextValue {
-  state: FieldState;
-}
+import { FieldContext, FieldContextValue, FieldState, useFieldContext } from './FieldContext';
 
 export interface FieldProps extends React.HTMLAttributes<HTMLDivElement> {
   state?: FieldState;
@@ -16,18 +11,6 @@ export interface FieldLabelProps extends React.LabelHTMLAttributes<HTMLLabelElem
 export interface FieldMessageProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
 }
-
-// Create context for Field state
-const FieldContext = createContext<FieldContextValue | null>(null);
-
-// Hook to access Field context
-const useFieldContext = () => {
-  const context = useContext(FieldContext);
-  if (!context) {
-    throw new Error('Field sub-components must be used within a Field component');
-  }
-  return context;
-};
 
 // Field Label component
 const FieldLabel = React.forwardRef<HTMLLabelElement, FieldLabelProps>(
