@@ -1,5 +1,7 @@
 import { Button } from './components/Button'
 import { GroupButtons } from './components/GroupButtons'
+import { Select } from './components/Select'
+import { Field } from './components/Field'
 import { defaultTheme } from './theme/default/themes.css'
 
 export function App() {
@@ -71,6 +73,63 @@ export function App() {
                 <GroupButtons.Button aria-label="Add">+</GroupButtons.Button>
                 <GroupButtons.Button aria-label="Next">→</GroupButtons.Button>
               </GroupButtons>
+            </div>
+          </div>
+        </section>
+
+        <section style={{ marginTop: '3rem' }}>
+          <h2>Select Component</h2>
+          <p style={{ fontSize: '0.875rem', color: '#666', marginBottom: '1rem' }}>
+            Dropdown selection component with consistent styling and accessibility
+          </p>
+          
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem', marginTop: '1rem', maxWidth: '400px' }}>
+            <div>
+              <h3 style={{ fontSize: '1rem', marginBottom: '0.5rem' }}>Basic Select</h3>
+              <Select placeholder="Choose an option">
+                <option value="option1">Option 1</option>
+                <option value="option2">Option 2</option>
+                <option value="option3">Option 3</option>
+              </Select>
+            </div>
+            
+            <div>
+              <h3 style={{ fontSize: '1rem', marginBottom: '0.5rem' }}>With Field Wrapper</h3>
+              <Field>
+                <Field.Label htmlFor="country-select">Country</Field.Label>
+                <Select id="country-select" placeholder="Select a country">
+                  <option value="us">United States</option>
+                  <option value="ca">Canada</option>
+                  <option value="uk">United Kingdom</option>
+                  <option value="fr">France</option>
+                </Select>
+                <Field.Message>Choose your current country</Field.Message>
+              </Field>
+            </div>
+            
+            <div>
+              <h3 style={{ fontSize: '1rem', marginBottom: '0.5rem' }}>Error State</h3>
+              <Field state="error">
+                <Field.Label htmlFor="error-select">Required Field</Field.Label>
+                <Select id="error-select" error defaultValue="">
+                  <option value="" disabled>Please select...</option>
+                  <option value="yes">Yes</option>
+                  <option value="no">No</option>
+                </Select>
+                <Field.Message>This field is required</Field.Message>
+              </Field>
+            </div>
+            
+            <div>
+              <h3 style={{ fontSize: '1rem', marginBottom: '0.5rem' }}>Disabled State</h3>
+              <Field>
+                <Field.Label htmlFor="disabled-select">Disabled Select</Field.Label>
+                <Select id="disabled-select" disabled defaultValue="option1">
+                  <option value="option1">Option 1</option>
+                  <option value="option2">Option 2</option>
+                </Select>
+                <Field.Message>This field is disabled</Field.Message>
+              </Field>
             </div>
           </div>
         </section>

@@ -7,7 +7,7 @@ import tsParser from '@typescript-eslint/parser'
 
 export default [
   {
-    ignores: ['dist', '.storybook', 'vite.config.ts', 'vitest.config.ts'],
+    ignores: ['dist', '.storybook', 'vite.config.ts', 'vitest.config.ts', 'storybook-static'],
   },
   {
     files: ['**/*.{ts,tsx}'],
