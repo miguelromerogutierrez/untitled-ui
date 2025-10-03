@@ -32,3 +32,6 @@ export type { CheckboxButtonProps } from './CheckboxButton';
 
 export { CheckboxGroup } from './CheckboxGroup';
 export type { CheckboxGroupProps, CheckboxContextValue } from './CheckboxGroup';
+
+export { List, ListItem, ListSection } from './List';
+export type { ListProps, ListItemProps, ListSectionProps } from './List';
