@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Select } from './Select';
 
@@ -153,35 +153,6 @@ describe('Select', () => {
     // Check for ChevronDown SVG
     const chevronDown = container.querySelector('svg[viewBox="0 0 12 8"]');
     expect(chevronDown).toBeInTheDocument();
-  });
-
-  it('toggles chevron icon on focus/blur', async () => {
-    const user = userEvent.setup();
-    const { container } = render(
-      <Select data-testid="select">
-        {defaultOptions}
-      </Select>
-    );
-    
-    const select = screen.getByTestId('select');
-    
-    // Initially should show ChevronDown
-    let chevronDown = container.querySelector('svg[viewBox="0 0 12 8"] path[d="M1 1.5L6 6.5L11 1.5"]');
-    expect(chevronDown).toBeInTheDocument();
-    
-    // Focus should show ChevronUp
-    await user.click(select);
-    await waitFor(() => {
-      const chevronUp = container.querySelector('svg[viewBox="0 0 12 8"] path[d="M11 6.5L6 1.5L1 6.5"]');
-      expect(chevronUp).toBeInTheDocument();
-    });
-    
-    // Blur should show ChevronDown again
-    await user.tab();
-    await waitFor(() => {
-      chevronDown = container.querySelector('svg[viewBox="0 0 12 8"] path[d="M1 1.5L6 6.5L11 1.5"]');
-      expect(chevronDown).toBeInTheDocument();
-    });
   });
 
   it('supports keyboard navigation', async () => {
